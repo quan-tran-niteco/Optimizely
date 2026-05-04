@@ -1,0 +1,64 @@
+name: Docs quality checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  markdownlint:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run markdownlint-cli2
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            **/*.md
+        env:
+          # Respect repo configuration if present
+          MARKDOWNLINT_CONFIG: .markdownlint.yaml
+
+  lychee:
+    name: Link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Link Checker (lychee)
+        uses: lycheeverse/lychee-action@v1
+        with:
+          # Fail the job on broken links but ignore rate-limited ones
+          # The config file allows fine-tuning if needed.
+          args: >
+            --config .lychee.toml
+            --no-progress
+            --format detailed
+            --exclude-path .git
+            --exclude-path .github
+            .
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  codespell:
+    name: Spell check (codespell)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run codespell
+        uses: codespell-project/actions-codespell@v2
+        with:
+          check_filenames: true
+          check_hidden: true
+          ignore_words_list: crate,te,fo # add project-specific words here
+          path: .
+          skip: .git,.github
+

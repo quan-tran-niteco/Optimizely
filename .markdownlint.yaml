@@ -1,0 +1,24 @@
+extends:
+  - default
+
+rules:
+  MD013:
+    line_length: 120
+    heading_line_length: 120
+    code_block_line_length: 0
+    tables: false
+  MD033: false
+  MD041: false
+  MD004:
+    style: dash
+  MD007:
+    indent: 2
+  MD029:
+    style: ordered
+
+ignores:
+  - ".git/**"
+  - ".github/**"
+  - "node_modules/**"
+  - "vendor/**"
+  - "dist/**"

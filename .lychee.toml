@@ -1,0 +1,28 @@
+##############################
+# Lychee link checker config #
+##############################
+
+# Exclude private hosts or those that rate-limit heavily
+exclude = [
+  "localhost",
+  "127.0.0.1",
+  "0.0.0.0"
+]
+
+# Accept 429 and similar as OK to avoid flaky CI
+accept = [429, 403]
+
+# Retry settings for transient failures
+max_retries = 3
+retry_wait_time = 2
+timeout = 20
+
+# Skip files/dirs
+exclude_path = [
+  ".git",
+  ".github"
+]
+
+# Only consider Markdown files and top-level docs by default
+glob = ["**/*.md"]
+
